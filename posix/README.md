@@ -9,10 +9,11 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the design. This README is the quicks
 
 ## Build
 
-Needs the `cosmocc` toolchain on `PATH` (https://cosmo.zip/pub/cosmocc/cosmocc.zip).
+Needs cosmocc 5.0.0 (https://cosmo.zip/pub/cosmocc/cosmocc-5.0.0.zip), pinned by version and sha256 in `../cosmocc.mk`. `make toolchain` fetches and checks it into `../.cosmocc/5.0.0`; `make CC=/path/to/cosmocc` uses another copy of the same release.
 
 ```sh
 cd posix
+make toolchain   # fetches the pinned cosmocc (sha256-verified)
 make            # builds bin/jsonx.com and bin/llm_bridge.com
 make test       # builds, then runs the offline module-contract tests
 ```
